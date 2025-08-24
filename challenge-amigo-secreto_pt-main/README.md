@@ -6,12 +6,21 @@
 
 ## |Resultados Esperados
 1. Alerta de que o nome incerido é invalido, caso nenhum nome seja incerido na caixa de texto.
-![]()
+![](img/img1.png)
+2. Nomes sendo adicionados a lista.
+![](img/img2.png)
+3. Sorteio aleatório do nome do AmigoSecreto.
+![](img/img.png)
 
-// Array para armazenar os nomes dos amigos
+## Explicação do Codigo
+- Array para armazenar os nomes dos amigos
+
+```bash
 let listaDeAmigos = [];
-        
-// Função para adicionar um amigo à lista
+```
+- Função para adicionar um amigo à lista
+
+```
 function adicionarAmigo() {
     const inputAmigo = document.getElementById('amigo');
     const nomeAmigo = inputAmigo.value.trim();
@@ -21,24 +30,38 @@ function adicionarAmigo() {
         alert('Por favor, digite um nome válido.');
         return;
     }
-    
-    // Adicionar o nome ao array
+```
+
+- Adicionar o nome ao array
+
+```
     listaDeAmigos.push(nomeAmigo);
+```
     
-    // Atualizar a lista visual
+- Atualizar a lista visual
+```
     atualizarListaAmigos();
+```
+
     
-    // Limpar o campo de entrada
+- Limpar o campo de entrada
+```
     inputAmigo.value = '';
     inputAmigo.focus();
 }
+```
 
-// Função para atualizar a lista visual de amigos
+- Função para atualizar a lista visual de amigos
+
+```
 function atualizarListaAmigos() {
     const listaAmigos = document.getElementById('listaAmigos');
     listaAmigos.innerHTML = '';
+```
+
     
-    // Adicionar cada amigo à lista com um botão de remover
+- Adicionar cada amigo à lista com um botão de remover.
+```
     listaDeAmigos.forEach((amigo, index) => {
         const li = document.createElement('li');
         
@@ -56,38 +79,50 @@ function atualizarListaAmigos() {
         listaAmigos.appendChild(li);
     });
 }
+```
 
-// Função para remover um amigo da lista
+- Função para remover um amigo da lista.
+```
 function removerAmigo(index) {
     listaDeAmigos.splice(index, 1);
     atualizarListaAmigos();
 }
+```
 
-// Função para sortear um amigo secreto
+- Função para sortear um amigo secreto
+```
 function sortearAmigo() {
     // Verificar se há amigos na lista
     if (listaDeAmigos.length === 0) {
         alert('Adicione pelo menos um amigo para sortear!');
         return;
     }
-    
-    // Limpar resultados anteriores
+```
+- Limpar resultados anteriores.
+
+```
     const resultado = document.getElementById('resultado');
     resultado.innerHTML = '';
+```
     
-    // Sortear um índice aleatório
+- Sortear um índice aleatório.
+
+```
     const indiceSorteado = Math.floor(Math.random() * listaDeAmigos.length);
     const amigoSorteado = listaDeAmigos[indiceSorteado];
-    
-    // Exibir o resultado
-    const li = document.createElement('li');
+```
+- Exibir o resultado.
+```const li = document.createElement('li');
     li.textContent = `Amigo secreto: ${amigoSorteado}`;
     resultado.appendChild(li);
 }
+```
 
-// Permitir adicionar amigos pressionando Enter
+- Permitir adicionar amigos pressionando Enter.
+```
 document.getElementById('amigo').addEventListener('keypress', function(e) {
     if (e.key === 'Enter') {
         adicionarAmigo();
     }
-});     A documentação deve ser em Mardown
+});
+```
